@@ -22,7 +22,7 @@ describe('useDataStore', () => {
       wrapper: DataStoreProvider,
     })
     await waitFor(() => {
-      expect(result.current.meteo.status).not.toBe('loading')
+      expect(result.current.meteo.status).toBe('ok')
     })
   })
 })

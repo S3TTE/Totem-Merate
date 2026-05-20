@@ -15,6 +15,7 @@ describe('transformAriaEsterna', () => {
     expect(result.latest?.stazioni).toHaveLength(2)
     expect(result.latest?.stazioni[0].nome).toBe('Cassina')
     expect(result.latest?.stazioni[0].pm25).toBe(3.0)
+    expect(result.history).toHaveLength(1)
   })
   it('returns null latest on empty input', () => {
     expect(transformAriaEsterna([]).latest).toBeNull()

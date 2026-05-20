@@ -11,6 +11,7 @@ describe('transformRumore', () => {
     const result = transformRumore(RAW)
     expect(result.latest?.stazioni[0].db_attuale).toBe(61.2)
     expect(result.latest?.stazioni[0].db_massimo).toBe(73.6)
+    expect(result.history).toHaveLength(1)
   })
   it('returns null latest on empty input', () => {
     expect(transformRumore([]).latest).toBeNull()

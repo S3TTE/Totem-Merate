@@ -15,4 +15,12 @@ describe('transformRumore', () => {
   it('returns null latest on empty input', () => {
     expect(transformRumore([]).latest).toBeNull()
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', stazioni: [{ nome: 'Brugarolo', db_attuale: 45, db_medio: 42, db_massimo: 55 }] }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', stazioni: [{ nome: 'Brugarolo', db_attuale: 48, db_medio: 44, db_massimo: 58 }] }
+    const result = transformRumore([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

@@ -20,4 +20,12 @@ describe('transformMeteo', () => {
   it('returns null latest on empty input', () => {
     expect(transformMeteo([]).latest).toBeNull()
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', temperatura: 10, condizione: 'nuvoloso', vento_velocita: 5, vento_direzione: 'N', umidita: 60, precipitazioni: 0, pressione: 1012, uv: 1 }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', temperatura: 12, condizione: 'soleggiato', vento_velocita: 3, vento_direzione: 'SW', umidita: 55, precipitazioni: 0, pressione: 1013, uv: 3 }
+    const result = transformMeteo([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

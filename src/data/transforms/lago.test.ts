@@ -13,4 +13,12 @@ describe('transformLago', () => {
   it('returns null latest on empty input', () => {
     expect(transformLago([]).latest).toBeNull()
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', ph: 7.0, ossigeno: 80, livello: 5 }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', ph: 7.2, ossigeno: 85, livello: 6 }
+    const result = transformLago([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

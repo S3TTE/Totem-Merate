@@ -15,4 +15,12 @@ describe('transformAriaInterna', () => {
   it('returns null latest on empty input', () => {
     expect(transformAriaInterna([]).latest).toBeNull()
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', stazioni: [{ nome: '1° Piano', co2: 450, temperatura: 21, umidita: 50 }] }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', stazioni: [{ nome: '1° Piano', co2: 460, temperatura: 22, umidita: 48 }] }
+    const result = transformAriaInterna([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

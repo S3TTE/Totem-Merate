@@ -22,4 +22,12 @@ describe('transformMolgora', () => {
     expect(result.latest).toBeNull()
     expect(result.history).toHaveLength(0)
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', roncaglia: 10, pianezzo: 20, calodrone: 30 }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', roncaglia: 11, pianezzo: 21, calodrone: 31 }
+    const result = transformMolgora([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

@@ -19,4 +19,12 @@ describe('transformAriaEsterna', () => {
   it('returns null latest on empty input', () => {
     expect(transformAriaEsterna([]).latest).toBeNull()
   })
+  it('sorts entries descending by timestamp', () => {
+    const older = { timestamp: '2024-01-01T08:00:00Z', stazioni: [{ nome: 'Cassina', pm25: 10, pm10: 20, co2: 400 }] }
+    const newer = { timestamp: '2024-01-01T09:00:00Z', stazioni: [{ nome: 'Cassina', pm25: 12, pm10: 22, co2: 410 }] }
+    const result = transformAriaEsterna([older, newer])
+    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
+    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+  })
 })

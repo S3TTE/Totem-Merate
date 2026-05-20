@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { AllData, CategoryData } from '../types'
 import { DATA_SOURCES, driveUrl } from '../config/dataSources'
 import { REFRESH_INTERVAL_MS, STALE_THRESHOLD_MS } from '../config/features'
@@ -25,21 +25,24 @@ const initialData: AllData = {
   rumore:      loadingCategory(),
 }
 
-const DataStoreContext = createContext<AllData>(initialData)
+const DataStoreContext = createContext<AllData | undefined>(undefined)
 
 export function DataStoreProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<AllData>(initialData)
+  const [data, setData] = useState<AllData>(() => ({
+    meteo:       loadingCategory(),
+    molgora:     loadingCategory(),
+    lago:        loadingCategory(),
+    ariaEsterna: loadingCategory(),
+    ariaInterna: loadingCategory(),
+    rumore:      loadingCategory(),
+  }))
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const fetchAll = useCallback(async () => {
-    const results = await Promise.allSettled([
-      fetchWithFallback('meteo',       driveUrl(DATA_SOURCES.meteo.driveFileId)),
-      fetchWithFallback('molgora',     driveUrl(DATA_SOURCES.molgora.driveFileId)),
-      fetchWithFallback('lago',        driveUrl(DATA_SOURCES.lago.driveFileId)),
-      fetchWithFallback('ariaEsterna', driveUrl(DATA_SOURCES.ariaEsterna.driveFileId)),
-      fetchWithFallback('ariaInterna', driveUrl(DATA_SOURCES.ariaInterna.driveFileId)),
-      fetchWithFallback('rumore',      driveUrl(DATA_SOURCES.rumore.driveFileId)),
-    ])
+  useEffect(() => {
+    let active = true
+    const safeSetData = (updater: (prev: AllData) => AllData) => {
+      if (active) setData(updater)
+    }
 
     const resolve = <T,>(
       result: PromiseSettledResult<unknown[]>,
@@ -59,21 +62,32 @@ export function DataStoreProvider({ children }: { children: React.ReactNode }) {
       return { ...prev, status: 'error' }
     }
 
-    setData(prev => ({
-      meteo:       resolve(results[0], transformMeteo,       prev.meteo),
-      molgora:     resolve(results[1], transformMolgora,     prev.molgora),
-      lago:        resolve(results[2], transformLago,        prev.lago),
-      ariaEsterna: resolve(results[3], transformAriaEsterna, prev.ariaEsterna),
-      ariaInterna: resolve(results[4], transformAriaInterna, prev.ariaInterna),
-      rumore:      resolve(results[5], transformRumore,      prev.rumore),
-    }))
-  }, [])
+    const fetchOnce = async () => {
+      const results = await Promise.allSettled([
+        fetchWithFallback('meteo',       driveUrl(DATA_SOURCES.meteo.driveFileId)),
+        fetchWithFallback('molgora',     driveUrl(DATA_SOURCES.molgora.driveFileId)),
+        fetchWithFallback('lago',        driveUrl(DATA_SOURCES.lago.driveFileId)),
+        fetchWithFallback('ariaEsterna', driveUrl(DATA_SOURCES.ariaEsterna.driveFileId)),
+        fetchWithFallback('ariaInterna', driveUrl(DATA_SOURCES.ariaInterna.driveFileId)),
+        fetchWithFallback('rumore',      driveUrl(DATA_SOURCES.rumore.driveFileId)),
+      ])
+      safeSetData(prev => ({
+        meteo:       resolve(results[0], transformMeteo,       prev.meteo),
+        molgora:     resolve(results[1], transformMolgora,     prev.molgora),
+        lago:        resolve(results[2], transformLago,        prev.lago),
+        ariaEsterna: resolve(results[3], transformAriaEsterna, prev.ariaEsterna),
+        ariaInterna: resolve(results[4], transformAriaInterna, prev.ariaInterna),
+        rumore:      resolve(results[5], transformRumore,      prev.rumore),
+      }))
+    }
 
-  useEffect(() => {
-    void fetchAll()
-    timerRef.current = setInterval(() => void fetchAll(), REFRESH_INTERVAL_MS)
-    return () => { if (timerRef.current) clearInterval(timerRef.current) }
-  }, [fetchAll])
+    void fetchOnce()
+    timerRef.current = setInterval(() => void fetchOnce(), REFRESH_INTERVAL_MS)
+    return () => {
+      active = false
+      if (timerRef.current) clearInterval(timerRef.current)
+    }
+  }, [])
 
   return (
     <DataStoreContext.Provider value={data}>
@@ -83,5 +97,10 @@ export function DataStoreProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useDataStore(): AllData {
-  return useContext(DataStoreContext)
+  const ctx = useContext(DataStoreContext)
+  if (!ctx) throw new Error('useDataStore must be used inside DataStoreProvider')
+  return ctx
 }
+
+// Keep initialData exported for use as context default or testing reference
+export { initialData }

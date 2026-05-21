@@ -19,7 +19,7 @@
 .right { display: flex; align-items: center; gap: 10px; }
 .time {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 13px;
   color: var(--t3);
   letter-spacing: 0.5px;
 }

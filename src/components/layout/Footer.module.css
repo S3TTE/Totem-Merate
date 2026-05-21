@@ -10,7 +10,7 @@
 }
 .text, .sensors {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   color: var(--t3);
   letter-spacing: 0.5px;
 }

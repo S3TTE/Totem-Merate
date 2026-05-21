@@ -1,4 +1,5 @@
 import { useDataStore } from '../../data/useDataStore'
+import { AlertIcon, MeteoIcon } from '../icons/BlockIcons'
 import { SkeletonBlock } from '../ui/SkeletonBlock'
 import { BlockShell } from './BlockShell'
 import styles from './blocks.module.css'
@@ -13,6 +14,7 @@ export function MeteoBlock({ index }: { index: number }) {
           <div className={styles.label}>Meteo</div>
           <div className={styles.title}>Condizioni<br />Atmosferiche</div>
         </div>
+        <MeteoIcon className={styles.blockIcon} />
       </div>
 
       {meteo.status === 'loading' && <SkeletonBlock />}
@@ -23,7 +25,7 @@ export function MeteoBlock({ index }: { index: number }) {
             <div className={styles.bigVal}>{meteo.latest.temperatura.toFixed(0)}</div>
             <div className={styles.bigValUnit}>°C</div>
           </div>
-          <div style={{ fontSize: 11, color: 'var(--t2)', lineHeight: 1.5 }}>
+          <div style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.5 }}>
             <strong style={{ color: 'var(--t1)', fontWeight: 500 }}>{meteo.latest.condizione}</strong><br />
             Vento {meteo.latest.vento_direzione} · {meteo.latest.vento_velocita} m/s
           </div>
@@ -35,8 +37,8 @@ export function MeteoBlock({ index }: { index: number }) {
               { k: 'UV', v: `${meteo.latest.uv}` },
             ].map(({ k, v }) => (
               <div key={k} style={{ background: 'var(--bg3)', borderRadius: 6, padding: '5px 7px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 9, color: 'var(--t3)', letterSpacing: '0.5px' }}>{k}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--c-meteo)', fontWeight: 500 }}>{v}</span>
+                <span style={{ fontSize: 11, color: 'var(--t3)', letterSpacing: '0.5px' }}>{k}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--c-meteo)', fontWeight: 500 }}>{v}</span>
               </div>
             ))}
           </div>
@@ -44,7 +46,10 @@ export function MeteoBlock({ index }: { index: number }) {
       )}
 
       {meteo.status === 'error' && (
-        <div style={{ color: 'var(--t3)', fontSize: 11, marginTop: 8 }}>⚠ Dato non disponibile</div>
+        <div style={{ color: 'var(--t3)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <AlertIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
+          Dato non disponibile
+        </div>
       )}
     </BlockShell>
   )

@@ -1,4 +1,5 @@
 import { useDataStore } from '../../data/useDataStore'
+import { AlertIcon, LagoIcon } from '../icons/BlockIcons'
 import { SkeletonBlock } from '../ui/SkeletonBlock'
 import { BlockShell } from './BlockShell'
 import styles from './blocks.module.css'
@@ -13,6 +14,7 @@ export function LagoBlock({ index }: { index: number }) {
           <div className={styles.label}>Qualità acque</div>
           <div className={styles.title}>Lago<br />Sartirana</div>
         </div>
+        <LagoIcon className={styles.blockIcon} />
       </div>
 
       {lago.status === 'loading' && <SkeletonBlock />}
@@ -36,7 +38,10 @@ export function LagoBlock({ index }: { index: number }) {
       )}
 
       {lago.status === 'error' && (
-        <div style={{ color: 'var(--t3)', fontSize: 11 }}>⚠ Dato non disponibile</div>
+        <div style={{ color: 'var(--t3)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <AlertIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
+          Dato non disponibile
+        </div>
       )}
     </BlockShell>
   )

@@ -1,4 +1,5 @@
 import { useDataStore } from '../../data/useDataStore'
+import { AlertIcon, AriaInternaIcon } from '../icons/BlockIcons'
 import { SkeletonBlock } from '../ui/SkeletonBlock'
 import { BlockShell } from './BlockShell'
 import styles from './blocks.module.css'
@@ -13,6 +14,7 @@ export function AriaInternaBlock({ index }: { index: number }) {
           <div className={styles.label}>2 postazioni</div>
           <div className={styles.title}>Qualità<br />Interna</div>
         </div>
+        <AriaInternaIcon className={styles.blockIcon} />
       </div>
 
       {ariaInterna.status === 'loading' && <SkeletonBlock />}
@@ -40,7 +42,10 @@ export function AriaInternaBlock({ index }: { index: number }) {
       )}
 
       {ariaInterna.status === 'error' && (
-        <div style={{ color: 'var(--t3)', fontSize: 11 }}>⚠ Dato non disponibile</div>
+        <div style={{ color: 'var(--t3)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <AlertIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
+          Dato non disponibile
+        </div>
       )}
     </BlockShell>
   )

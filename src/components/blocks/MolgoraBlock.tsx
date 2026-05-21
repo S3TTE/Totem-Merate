@@ -1,4 +1,5 @@
 import { useDataStore } from '../../data/useDataStore'
+import { AlertIcon, MolgoraIcon } from '../icons/BlockIcons'
 import { SensorBar } from '../ui/SensorBar'
 import { SkeletonBlock } from '../ui/SkeletonBlock'
 import { BlockShell } from './BlockShell'
@@ -16,6 +17,7 @@ export function MolgoraBlock({ index }: { index: number }) {
           <div className={styles.label}>Idrometria</div>
           <div className={styles.title}>Torrente<br />Molgora</div>
         </div>
+        <MolgoraIcon className={styles.blockIcon} />
       </div>
 
       {molgora.status === 'loading' && <SkeletonBlock />}
@@ -38,7 +40,10 @@ export function MolgoraBlock({ index }: { index: number }) {
       )}
 
       {molgora.status === 'error' && (
-        <div style={{ color: 'var(--t3)', fontSize: 11 }}>⚠ Dato non disponibile</div>
+        <div style={{ color: 'var(--t3)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <AlertIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
+          Dato non disponibile
+        </div>
       )}
     </BlockShell>
   )

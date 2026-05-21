@@ -1,4 +1,5 @@
 import { useDataStore } from '../../data/useDataStore'
+import { AlertIcon, RumoreIcon } from '../icons/BlockIcons'
 import { SkeletonBlock } from '../ui/SkeletonBlock'
 import { BlockShell } from './BlockShell'
 import styles from './blocks.module.css'
@@ -13,6 +14,7 @@ export function RumoreBlock({ index }: { index: number }) {
           <div className={styles.label}>Acustica</div>
           <div className={styles.title}>Inquinamento<br />Acustico</div>
         </div>
+        <RumoreIcon className={styles.blockIcon} />
       </div>
 
       {rumore.status === 'loading' && <SkeletonBlock />}
@@ -40,7 +42,10 @@ export function RumoreBlock({ index }: { index: number }) {
       )}
 
       {rumore.status === 'error' && (
-        <div style={{ color: 'var(--t3)', fontSize: 11 }}>⚠ Dato non disponibile</div>
+        <div style={{ color: 'var(--t3)', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6, marginTop: 8 }}>
+          <AlertIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
+          Dato non disponibile
+        </div>
       )}
     </BlockShell>
   )

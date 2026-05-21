@@ -45,8 +45,8 @@ export function DataStoreProvider({ children }: { children: React.ReactNode }) {
     }
 
     const resolve = <T,>(
-      result: PromiseSettledResult<unknown[]>,
-      transform: (raw: unknown[]) => Pick<CategoryData<T>, 'latest' | 'history'>,
+      result: PromiseSettledResult<unknown>,
+      transform: (raw: unknown) => Pick<CategoryData<T>, 'latest' | 'history'>,
       prev: CategoryData<T>,
     ): CategoryData<T> => {
       if (result.status === 'fulfilled') {

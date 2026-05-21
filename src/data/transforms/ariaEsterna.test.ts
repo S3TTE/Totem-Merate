@@ -1,31 +1,37 @@
 import { describe, it, expect } from 'vitest'
 import { transformAriaEsterna } from './ariaEsterna'
 
-const RAW = [{
-  timestamp: '2026-05-20T14:00:00Z',
-  stazioni: [
-    { nome: 'Cassina', pm25: 3.0, pm10: 13.7, co2: 246 },
-    { nome: 'Viale Verdi', pm25: 3.7, pm10: 6.4, co2: 280 },
+const RAW = {
+  devices: [
+    { name: 'MRT_S016_SAN_01', telemetry: { CO2_001: [{ ts: 1716220800000, value: 246 }] } },
+    { name: 'MRT_S017_SAN_01', telemetry: { CO2_001: [{ ts: 1716220800000, value: 280 }] } },
   ],
-}]
+}
 
 describe('transformAriaEsterna', () => {
-  it('returns all stations in latest', () => {
+  it('populates stations dynamically from devices', () => {
     const result = transformAriaEsterna(RAW)
     expect(result.latest?.stazioni).toHaveLength(2)
-    expect(result.latest?.stazioni[0].nome).toBe('Cassina')
-    expect(result.latest?.stazioni[0].pm25).toBe(3.0)
+    expect(result.latest?.stazioni[0].co2).toBe(246)
     expect(result.history).toHaveLength(1)
   })
+
   it('returns null latest on empty input', () => {
-    expect(transformAriaEsterna([]).latest).toBeNull()
+    expect(transformAriaEsterna({}).latest).toBeNull()
+    expect(transformAriaEsterna({ devices: [] }).latest).toBeNull()
   })
-  it('sorts entries descending by timestamp', () => {
-    const older = { timestamp: '2024-01-01T08:00:00Z', stazioni: [{ nome: 'Cassina', pm25: 10, pm10: 20, co2: 400 }] }
-    const newer = { timestamp: '2024-01-01T09:00:00Z', stazioni: [{ nome: 'Cassina', pm25: 12, pm10: 22, co2: 410 }] }
-    const result = transformAriaEsterna([older, newer])
-    expect(result.latest?.timestamp).toBe('2024-01-01T09:00:00Z')
-    expect(result.history[0].timestamp).toBe('2024-01-01T09:00:00Z')
-    expect(result.history[1].timestamp).toBe('2024-01-01T08:00:00Z')
+
+  it('returns history newest-first with latest === history[0]', () => {
+    const raw2 = {
+      devices: [{
+        name: 'MRT_S016_SAN_01',
+        telemetry: { CO2_001: [{ ts: 1000000, value: 400 }, { ts: 2000000, value: 450 }] },
+      }],
+    }
+    const result = transformAriaEsterna(raw2)
+    expect(result.latest?.stazioni[0].co2).toBe(450)
+    expect(result.history).toHaveLength(2)
+    expect(result.history[0].stazioni[0].co2).toBe(450)
+    expect(result.history[1].stazioni[0].co2).toBe(400)
   })
 })

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Totem Merate — Portrait Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400;500&display=swap" crossorigin>
+<style>
+:root {
+  --bg:      #060810;
+  --bg2:     #0C0F1D;
+  --bg3:     #111627;
+  --border:  rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+
+  --c-meteo:    #60A5FA;
+  --c-molgora:  #34D399;
+  --c-lago:     #22D3EE;
+  --c-aria-ext: #A78BFA;
+  --c-aria-int: #FB923C;
+  --c-rumore:   #F472B6;
+
+  --ok:     #4ADE80;
+  --warn:   #FBBF24;
+  --danger: #F87171;
+
+  --t1: #F1F5F9;
+  --t2: #94A3B8;
+  --t3: #475569;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #0a0a12;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 20px 60px;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ─── TOTEM SHELL ─── */
+.totem {
+  width: 400px;
+  background: var(--bg);
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 60px 120px rgba(0,0,0,0.9),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+  animation: totemIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes totemIn {
+  from { opacity:0; transform:translateY(30px) scale(0.98); }
+  to   { opacity:1; transform:translateY(0)    scale(1);    }
+}
+
+/* ─── HEADER BAR ─── */
+.hdr {
+  height: 44px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+.hdr-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--t1);
+}
+.hdr-logo span { color: var(--c-meteo); }
+.hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hdr-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--t3);
+  letter-spacing: 0.5px;
+}
+.live-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: rgba(74,222,128,0.08);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--ok);
+  letter-spacing: 1.5px;
+}
+.live-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+  animation: liveblink 1.8s ease-in-out infinite;
+}
+@keyframes liveblink {
+  0%,100% { opacity:1; box-shadow: 0 0 6px var(--ok); }
+  50%      { opacity:0.3; box-shadow: 0 0 2px var(--ok); }
+}
+
+/* ─── 6-BLOCK GRID ─── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.blk {
+  background: var(--bg2);
+  padding: 13px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 185px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: blkIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.blk:nth-child(1) { animation-delay: 0.15s; }
+.blk:nth-child(2) { animation-delay: 0.22s; }
+.blk:nth-child(3) { animation-delay: 0.29s; }
+.blk:nth-child(4) { animation-delay: 0.36s; }
+.blk:nth-child(5) { animation-delay: 0.43s; }
+.blk:nth-child(6) { animation-delay: 0.50s; }
+@keyframes blkIn {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* accent strip on top */
+.blk::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:2px;
+}
+.blk-meteo::before    { background: linear-gradient(90deg, var(--c-meteo) 0%, transparent 80%); }
+.blk-molgora::before  { background: linear-gradient(90deg, var(--c-molgora) 0%, transparent 80%); }
+.blk-lago::before     { background: linear-gradient(90deg, var(--c-lago) 0%, transparent 80%); }
+.blk-aria-ext::before { background: linear-gradient(90deg, var(--c-aria-ext) 0%, transparent 80%); }
+.blk-aria-int::before { background: linear-gradient(90deg, var(--c-aria-int) 0%, transparent 80%); }
+.blk-rumore::before   { background: linear-gradient(90deg, var(--c-rumore) 0%, transparent 80%); }
+
+/* subtle glow in corner */
+.blk::after {
+  content:'';
+  position:absolute;
+  top:-40px; left:-20px;
+  width:100px; height:100px;
+  border-radius:50%;
+  opacity:0.04;
+  pointer-events:none;
+}
+.blk-meteo::after    { background: var(--c-meteo); }
+.blk-molgora::after  { background: var(--c-molgora); }
+.blk-lago::after     { background: var(--c-lago); }
+.blk-aria-ext::after { background: var(--c-aria-ext); }
+.blk-aria-int::after { background: var(--c-aria-int); }
+.blk-rumore::after   { background: var(--c-rumore); }
+
+/* ─── BLOCK HEADER ─── */
+.blk-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+}
+.blk-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--t3);
+  line-height: 1;
+}
+.blk-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--t1);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+.status-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.st-ok     { background: var(--ok);     box-shadow: 0 0 6px var(--ok); }
+.st-warn   { background: var(--warn);   box-shadow: 0 0 6px var(--warn); }
+.st-danger { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+
+/* ─── METEO BLOCK ─── */
+.meteo-temp-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.meteo-temp {
+  font-family: 'Syne', sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--t1);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+.meteo-temp-unit {
+  font-size: 16px;
+  color: var(--t2);
+  font-weight: 400;
+  padding-bottom: 5px;
+}
+.meteo-cond {
+  font-size: 11px;
+  color: var(--t2);
+  line-height: 1.5;
+  flex: 1;
+}
+.meteo-cond strong { color: var(--t1); font-weight: 500; display: block; }
+.meteo-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: auto;
+}
+.mstat {
+  background: var(--bg3);
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mstat-k { font-size: 9px; color: var(--t3); letter-spacing: 0.5px; }
+.mstat-v {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--c-meteo);
+  font-weight: 500;
+}
+
+/* ─── SENSOR ROWS (Molgora) ─── */
+.sensor-rows { display:flex; flex-direction:column; gap:5px; flex:1; justify-content:center; }
+.srow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg3);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+.srow-name { font-size: 9px; color: var(--t3); letter-spacing: 0.5px; flex:1; text-transform:uppercase; }
+.srow-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.srow-unit { font-size: 9px; color: var(--t3); }
+.srow-bar {
+  width: 28px; height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.srow-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  animation: barGrow 1.4s cubic-bezier(0.4,0,0.2,1) both;
+  animation-delay: 0.6s;
+}
+@keyframes barGrow {
+  from { width:0 !important; }
+}
+
+/* ─── LAGO CARDS ─── */
+.lago-grid { display:grid; grid-template-columns:1fr; gap:5px; flex:1; justify-content:center; }
+.lago-card {
+  background: var(--bg3);
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lago-card-label { font-size: 9px; color: var(--t3); text-transform:uppercase; letter-spacing:0.5px; width:44px; flex-shrink:0; }
+.lago-card-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  flex: 1;
+}
+.lago-card-unit { font-size: 9px; color: var(--t3); }
+.lago-card-status { font-size: 9px; text-align:right; }
+
+/* ─── AIR EXT ─── */
+.air-list { display:flex; flex-direction:column; gap:4px; flex:1; }
+.air-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  background: var(--bg3);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.air-row-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.air-row-name { font-size: 8px; color: var(--t3); flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.air-row-vals { display:flex; gap:6px; }
+.air-val-chip {
+  text-align:center;
+  min-width: 28px;
+}
+.air-val-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  display: block;
+  line-height: 1;
+}
+.air-val-key { font-size: 7px; color: var(--t3); display:block; letter-spacing:0.3px; margin-top:1px; }
+
+/* ─── AIR INT ─── */
+.int-stations { display:flex; flex-direction:column; gap:6px; flex:1; }
+.int-station {
+  background: var(--bg3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 8px 9px;
+  flex: 1;
+}
+.int-station-name {
+  font-size: 9px;
+  color: var(--c-aria-int);
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.int-vals { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.int-val {
+  text-align: center;
+  padding: 4px 3px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 5px;
+}
+.int-val-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-aria-int);
+  display: block;
+  line-height: 1;
+}
+.int-val-key { font-size: 7px; color: var(--t3); display:block; margin-top:2px; text-transform:uppercase; letter-spacing:0.3px; }
+
+/* ─── RUMORE ─── */
+.noise-stations { display:flex; flex-direction:column; gap:6px; flex:1; }
+.noise-station {
+  background: var(--bg3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--c-rumore);
+  padding: 8px 9px;
+  flex: 1;
+}
+.noise-station-name {
+  font-size: 8px;
+  color: var(--t3);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.noise-vals { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+.noise-val-item { text-align:center; }
+.noise-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: block;
+  line-height: 1;
+  color: var(--t1);
+}
+.noise-num.high { color: var(--warn); }
+.noise-key { font-size: 7px; color: var(--t3); display:block; margin-top:2px; text-transform:uppercase; letter-spacing:0.3px; }
+
+/* ─── FOOTER ─── */
+.ftr {
+  height: 36px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+.ftr-txt {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--t3);
+  letter-spacing: 0.5px;
+}
+.ftr-sensors {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  color: var(--t3);
+}
+.ftr-sensors strong { color: var(--ok); }
+</style>
+</head>
+<body>
+
+<div class="totem">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-logo">Merate<span>·ENV</span></div>
+    <div class="hdr-right">
+      <span class="hdr-time">20 MAG · 14:32</span>
+      <div class="live-pill">
+        <div class="live-dot"></div>
+        LIVE
+      </div>
+    </div>
+  </div>
+
+  <!-- 6-BLOCK GRID -->
+  <div class="grid">
+
+    <!-- 1. METEO -->
+    <div class="blk blk-meteo">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">Meteo</div>
+          <div class="blk-name">Condizioni<br>Atmosferiche</div>
+        </div>
+        <div class="status-dot st-ok"></div>
+      </div>
+      <div class="meteo-temp-row">
+        <div class="meteo-temp">18</div>
+        <div class="meteo-temp-unit">°C</div>
+      </div>
+      <div class="meteo-cond">
+        <strong>⛅ Poche nuvole</strong>
+        Vento NE · 1.5 m/s
+      </div>
+      <div class="meteo-stats">
+        <div class="mstat">
+          <span class="mstat-k">Umid.</span>
+          <span class="mstat-v">56%</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-k">Prec.</span>
+          <span class="mstat-v">0 mm</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-k">Press.</span>
+          <span class="mstat-v">1012</span>
+        </div>
+        <div class="mstat">
+          <span class="mstat-k">UV</span>
+          <span class="mstat-v">3.2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. TORRENTE MOLGORA -->
+    <div class="blk blk-molgora">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">Idrometria</div>
+          <div class="blk-name">Torrente<br>Molgora</div>
+        </div>
+        <div class="status-dot st-ok"></div>
+      </div>
+      <div class="sensor-rows">
+        <div class="srow">
+          <div class="srow-name">Roncaglia</div>
+          <div class="srow-val" style="color:var(--c-molgora)">34.4</div>
+          <div class="srow-unit">cm</div>
+          <div class="srow-bar">
+            <div class="srow-bar-fill" style="width:34%;background:var(--c-molgora)"></div>
+          </div>
+        </div>
+        <div class="srow">
+          <div class="srow-name">Pianezzo</div>
+          <div class="srow-val" style="color:var(--c-molgora)">13.1</div>
+          <div class="srow-unit">cm</div>
+          <div class="srow-bar">
+            <div class="srow-bar-fill" style="width:13%;background:var(--c-molgora)"></div>
+          </div>
+        </div>
+        <div class="srow">
+          <div class="srow-name">Calodrone</div>
+          <div class="srow-val" style="color:var(--c-molgora)">24.3</div>
+          <div class="srow-unit">cm</div>
+          <div class="srow-bar">
+            <div class="srow-bar-fill" style="width:24%;background:var(--c-molgora)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LAGO SARTIRANA -->
+    <div class="blk blk-lago">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">Qualità acque</div>
+          <div class="blk-name">Lago<br>Sartirana</div>
+        </div>
+        <div class="status-dot st-ok"></div>
+      </div>
+      <div class="lago-grid">
+        <div class="lago-card">
+          <div class="lago-card-label">pH</div>
+          <div class="lago-card-val" style="color:var(--c-lago)">8.1</div>
+          <div style="text-align:right">
+            <div class="lago-card-unit">/ 14</div>
+            <div class="lago-card-status" style="color:var(--ok)">ottimale</div>
+          </div>
+        </div>
+        <div class="lago-card">
+          <div class="lago-card-label">O₂</div>
+          <div class="lago-card-val" style="color:var(--c-lago)">89.5</div>
+          <div style="text-align:right">
+            <div class="lago-card-unit">% sat.</div>
+            <div class="lago-card-status" style="color:var(--ok)">buono</div>
+          </div>
+        </div>
+        <div class="lago-card">
+          <div class="lago-card-label">Livello</div>
+          <div class="lago-card-val" style="color:var(--warn)">+5.1</div>
+          <div style="text-align:right">
+            <div class="lago-card-unit">cm</div>
+            <div class="lago-card-status" style="color:var(--warn)">attenzione</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. ARIA ESTERNA -->
+    <div class="blk blk-aria-ext">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">5 postazioni</div>
+          <div class="blk-name">Aria<br>Esterna</div>
+        </div>
+        <div class="status-dot st-ok"></div>
+      </div>
+      <div class="air-list">
+        <div class="air-row">
+          <div class="air-row-dot" style="background:var(--ok)"></div>
+          <div class="air-row-name">Cassina</div>
+          <div class="air-row-vals">
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">3.0</span>
+              <span class="air-val-key">PM2.5</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">13.7</span>
+              <span class="air-val-key">PM10</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--t2)">246</span>
+              <span class="air-val-key">CO₂</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-row">
+          <div class="air-row-dot" style="background:var(--ok)"></div>
+          <div class="air-row-name">Viale Verdi</div>
+          <div class="air-row-vals">
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">3.7</span>
+              <span class="air-val-key">PM2.5</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">6.4</span>
+              <span class="air-val-key">PM10</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--t2)">280</span>
+              <span class="air-val-key">CO₂</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-row" style="background:rgba(251,191,36,0.05);border-color:rgba(251,191,36,0.15)">
+          <div class="air-row-dot" style="background:var(--warn)"></div>
+          <div class="air-row-name">Pagnano</div>
+          <div class="air-row-vals">
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--warn)">52</span>
+              <span class="air-val-key">PM2.5</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">3.6</span>
+              <span class="air-val-key">PM10</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--t2)">274</span>
+              <span class="air-val-key">CO₂</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-row">
+          <div class="air-row-dot" style="background:var(--ok)"></div>
+          <div class="air-row-name">Sem. Novate</div>
+          <div class="air-row-vals">
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">3.9</span>
+              <span class="air-val-key">PM2.5</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">4.5</span>
+              <span class="air-val-key">PM10</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--t2)">203</span>
+              <span class="air-val-key">CO₂</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-row">
+          <div class="air-row-dot" style="background:var(--ok)"></div>
+          <div class="air-row-name">Brugarolo</div>
+          <div class="air-row-vals">
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">2.9</span>
+              <span class="air-val-key">PM2.5</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--ok)">5.6</span>
+              <span class="air-val-key">PM10</span>
+            </div>
+            <div class="air-val-chip">
+              <span class="air-val-num" style="color:var(--t2)">240</span>
+              <span class="air-val-key">CO₂</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ARIA INTERNA -->
+    <div class="blk blk-aria-int">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">2 postazioni</div>
+          <div class="blk-name">Qualità<br>Interna</div>
+        </div>
+        <div class="status-dot st-ok"></div>
+      </div>
+      <div class="int-stations">
+        <div class="int-station">
+          <div class="int-station-name">2° Piano Comune</div>
+          <div class="int-vals">
+            <div class="int-val">
+              <span class="int-val-num">458</span>
+              <span class="int-val-key">CO₂ ppm</span>
+            </div>
+            <div class="int-val">
+              <span class="int-val-num">28.7</span>
+              <span class="int-val-key">°C temp</span>
+            </div>
+            <div class="int-val">
+              <span class="int-val-num">36.5</span>
+              <span class="int-val-key">% umid.</span>
+            </div>
+          </div>
+        </div>
+        <div class="int-station">
+          <div class="int-station-name">1° Piano Comune</div>
+          <div class="int-vals">
+            <div class="int-val">
+              <span class="int-val-num">416</span>
+              <span class="int-val-key">CO₂ ppm</span>
+            </div>
+            <div class="int-val">
+              <span class="int-val-num">25.7</span>
+              <span class="int-val-key">°C temp</span>
+            </div>
+            <div class="int-val">
+              <span class="int-val-num">42.5</span>
+              <span class="int-val-key">% umid.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. RUMORE -->
+    <div class="blk blk-rumore">
+      <div class="blk-hdr">
+        <div>
+          <div class="blk-label">Acustica</div>
+          <div class="blk-name">Inquinamento<br>Acustico</div>
+        </div>
+        <div class="status-dot st-warn"></div>
+      </div>
+      <div class="noise-stations">
+        <div class="noise-station">
+          <div class="noise-station-name">Brugarolo · Via XXV Aprile</div>
+          <div class="noise-vals">
+            <div class="noise-val-item">
+              <span class="noise-num">53.4</span>
+              <span class="noise-key">Attuale</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-num">47.6</span>
+              <span class="noise-key">Medio</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-num high">65.9</span>
+              <span class="noise-key">Max dB</span>
+            </div>
+          </div>
+        </div>
+        <div class="noise-station">
+          <div class="noise-station-name">Merate · Piazza Eroi</div>
+          <div class="noise-vals">
+            <div class="noise-val-item">
+              <span class="noise-num">61.2</span>
+              <span class="noise-key">Attuale</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-num">54.4</span>
+              <span class="noise-key">Medio</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-num high">73.6</span>
+              <span class="noise-key">Max dB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- FOOTER -->
+  <div class="ftr">
+    <span class="ftr-txt">Comune di Merate — 20/05/2026</span>
+    <div class="ftr-sensors">
+      Sensori attivi <strong>17</strong>/19
+    </div>
+  </div>
+
+</div><!-- /totem -->
+
+</body>
+</html>

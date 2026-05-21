@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Totem Merate — Direzione B Raffinata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap" crossorigin>
+<style>
+  :root {
+    --bg:       #07090F;
+    --bg2:      #0D1120;
+    --bg3:      #131829;
+    --border:   rgba(255,255,255,0.07);
+    --border2:  rgba(255,255,255,0.12);
+
+    /* High-contrast accent palette - one color per category */
+    --meteo:    #60A5FA;   /* sky blue */
+    --molgora:  #34D399;   /* emerald */
+    --lago:     #38BDF8;   /* cyan */
+    --aria-ext: #A78BFA;   /* violet */
+    --aria-int: #FB923C;   /* orange */
+    --rumore:   #F472B6;   /* pink */
+
+    --ok:       #4ADE80;
+    --warn:     #FBBF24;
+    --danger:   #F87171;
+
+    --text-1:   #F8FAFC;
+    --text-2:   #94A3B8;
+    --text-3:   #475569;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TOTEM PORTRAIT WRAPPER ── */
+  .totem-wrap {
+    width: 420px;
+    margin: 32px auto;
+    background: var(--bg);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border2);
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.03);
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .t-header {
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg2);
+  }
+  .t-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text-1);
+  }
+  .t-logo span {
+    color: var(--meteo);
+    margin-left: 2px;
+  }
+  .t-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--ok);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .t-live-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 8px var(--ok);
+    animation: livePulse 2s ease-in-out infinite;
+  }
+  @keyframes livePulse {
+    0%,100% { opacity:1; box-shadow: 0 0 8px var(--ok); }
+    50%      { opacity:0.4; box-shadow: 0 0 2px var(--ok); }
+  }
+
+  /* ── NAV TABS ── */
+  .t-nav {
+    display: flex;
+    gap: 2px;
+    padding: 8px 12px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .t-nav::-webkit-scrollbar { display:none; }
+  .t-nav-item {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text-3);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .t-nav-item:hover { color: var(--text-2); background: var(--border); }
+  .t-nav-item.active {
+    background: rgba(96,165,250,0.12);
+    color: var(--meteo);
+    font-weight: 600;
+  }
+
+  /* ── SCROLL BODY ── */
+  .t-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 760px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .t-body::-webkit-scrollbar { display:none; }
+
+  /* ── BLOCK ── */
+  .block {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    animation: blockIn 0.5s ease both;
+  }
+  .block:nth-child(1) { animation-delay: 0.05s; }
+  .block:nth-child(2) { animation-delay: 0.12s; }
+  .block:nth-child(3) { animation-delay: 0.19s; }
+  .block:nth-child(4) { animation-delay: 0.26s; }
+  .block:nth-child(5) { animation-delay: 0.33s; }
+  .block:nth-child(6) { animation-delay: 0.40s; }
+  @keyframes blockIn {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .block-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .block-title-area { flex: 1; }
+  .block-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text-1);
+  }
+  .block-sub {
+    font-size: 10px;
+    color: var(--text-3);
+    margin-top: 1px;
+  }
+  .block-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .badge-ok    { background: rgba(74,222,128,0.12); color: var(--ok); }
+  .badge-warn  { background: rgba(251,191,36,0.12);  color: var(--warn); }
+  .badge-live  { background: rgba(96,165,250,0.12);  color: var(--meteo); }
+
+  .block-body { padding: 12px 14px 14px; }
+
+  /* ── METEO BLOCK ── */
+  .meteo-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .meteo-temp {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -3px;
+    line-height: 1;
+  }
+  .meteo-temp sup {
+    font-size: 20px;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--text-2);
+    vertical-align: super;
+  }
+  .meteo-desc {
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .meteo-desc strong { color: var(--text-1); font-weight: 500; }
+  .meteo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .meteo-cell {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .meteo-cell-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--meteo);
+    display: block;
+  }
+  .meteo-cell-key {
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 0.5px;
+    display: block;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── SENSORS GRID ── */
+  .sensors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .sensors-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .sensor-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 10px 9px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .sensor-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-1px);
+  }
+  .sensor-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .sensor-card.c-meteo::before   { background: var(--meteo); }
+  .sensor-card.c-molgora::before { background: var(--molgora); }
+  .sensor-card.c-lago::before    { background: var(--lago); }
+  .sensor-card.c-aria-ext::before{ background: var(--aria-ext); }
+  .sensor-card.c-aria-int::before{ background: var(--aria-int); }
+  .sensor-card.c-rumore::before  { background: var(--rumore); }
+
+  .sensor-place {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sensor-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-1);
+  }
+  .sensor-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-3);
+    margin-top: 2px;
+    display: block;
+  }
+  .sensor-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .s-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .s-dot.ok   { background: var(--ok); }
+  .s-dot.warn { background: var(--warn); }
+  .s-dot.danger { background: var(--danger); }
+  .s-label { font-size: 9px; color: var(--text-3); letter-spacing: 0.5px; }
+
+  /* ── SENSOR BAR ── */
+  .sensor-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .sensor-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: barGrow 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes barGrow {
+    from { transform: scaleX(0); transform-origin: left; }
+    to   { transform: scaleX(1); transform-origin: left; }
+  }
+
+  /* ── AIR QUALITY MINI CARDS ── */
+  .air-station {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    transition: border-color 0.2s;
+  }
+  .air-station:last-child { margin-bottom: 0; }
+  .air-station:hover { border-color: var(--border2); }
+  .air-station-name {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-2);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .air-station-name::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--aria-ext);
+    box-shadow: 0 0 6px var(--aria-ext);
+  }
+  .air-station-vals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .air-val-item { text-align: center; }
+  .air-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--aria-ext);
+    display: block;
+  }
+  .air-val.ok   { color: var(--ok); }
+  .air-val.warn { color: var(--warn); }
+  .air-key {
+    font-size: 8px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+    display: block;
+  }
+
+  /* ── NOISE DUAL CARDS ── */
+  .noise-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--rumore);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    transition: transform 0.2s;
+  }
+  .noise-card:last-child { margin-bottom: 0; }
+  .noise-card:hover { transform: translateX(2px); }
+  .noise-card-name {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-2);
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+  .noise-vals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .noise-val-item { text-align: center; }
+  .noise-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-1);
+    display: block;
+    line-height: 1;
+  }
+  .noise-val.high { color: var(--warn); }
+  .noise-key {
+    font-size: 8px;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* ── FOOTER ── */
+  .t-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg2);
+  }
+  .t-footer-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 1px;
+  }
+  .t-footer-badge {
+    font-size: 9px;
+    color: var(--text-3);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PAGE CHROME ── */
+  .page-chrome {
+    padding: 24px;
+    text-align: center;
+  }
+  .page-chrome h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 8px;
+  }
+  .page-chrome p {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 32px;
+  }
+  .page-chrome .note {
+    margin-top: 24px;
+    font-size: 11px;
+    color: #2a2a2a;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    padding: 12px 16px;
+    background: #111;
+    border-radius: 8px;
+    border: 1px solid #222;
+    text-align: left;
+  }
+  .note strong { color: #aaa; }
+</style>
+</head>
+<body>
+
+<div class="page-chrome">
+  <h1>Direzione B Raffinata — Alto Contrasto + Animazioni</h1>
+  <p>Palette potenziata, tipo Framer/Vercel. Ogni categoria ha un colore dedicato e ad alto contrasto.</p>
+</div>
+
+<div class="totem-wrap">
+
+  <!-- HEADER -->
+  <div class="t-header">
+    <div class="t-logo">Merate<span>·ENV</span></div>
+    <div class="t-live">
+      <div class="t-live-dot"></div>
+      Live · 14:32
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="t-nav">
+    <div class="t-nav-item active">Panoramica</div>
+    <div class="t-nav-item">Molgora</div>
+    <div class="t-nav-item">Lago</div>
+    <div class="t-nav-item">Aria</div>
+    <div class="t-nav-item">Interni</div>
+    <div class="t-nav-item">Rumore</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="t-body">
+
+    <!-- METEO -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(96,165,250,0.12)">🌤</div>
+        <div class="block-title-area">
+          <div class="block-title">Meteo</div>
+          <div class="block-sub">Parzialmente nuvoloso · Comune di Merate</div>
+        </div>
+        <div class="block-badge badge-live">Live</div>
+      </div>
+      <div class="block-body">
+        <div class="meteo-main">
+          <div class="meteo-temp">18<sup>°C</sup></div>
+          <div class="meteo-desc">
+            <strong>Poche nuvole</strong><br>
+            Vento NE · 1.5 m/s<br>
+            Umidità 56%
+          </div>
+        </div>
+        <div class="meteo-grid">
+          <div class="meteo-cell">
+            <span class="meteo-cell-val">0 mm</span>
+            <span class="meteo-cell-key">Precip.</span>
+          </div>
+          <div class="meteo-cell">
+            <span class="meteo-cell-val">56%</span>
+            <span class="meteo-cell-key">Umidità</span>
+          </div>
+          <div class="meteo-cell">
+            <span class="meteo-cell-val">1012</span>
+            <span class="meteo-cell-key">hPa</span>
+          </div>
+          <div class="meteo-cell">
+            <span class="meteo-cell-val">NE</span>
+            <span class="meteo-cell-key">Vento</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TORRENTE MOLGORA -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(52,211,153,0.12)">〰️</div>
+        <div class="block-title-area">
+          <div class="block-title">Torrente Molgora</div>
+          <div class="block-sub">Monitoraggio livelli idrometrici</div>
+        </div>
+        <div class="block-badge badge-ok">Normale</div>
+      </div>
+      <div class="block-body">
+        <div class="sensors-grid">
+          <div class="sensor-card c-molgora">
+            <div class="sensor-place">Roncaglia</div>
+            <div class="sensor-val" style="color:var(--molgora)">34.4</div>
+            <span class="sensor-unit">cm</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:34%;background:var(--molgora)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Normale</span></div>
+          </div>
+          <div class="sensor-card c-molgora">
+            <div class="sensor-place">Pianezzo</div>
+            <div class="sensor-val" style="color:var(--molgora)">13.1</div>
+            <span class="sensor-unit">cm</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:13%;background:var(--molgora)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Normale</span></div>
+          </div>
+          <div class="sensor-card c-molgora">
+            <div class="sensor-place">Calodrone</div>
+            <div class="sensor-val" style="color:var(--molgora)">24.3</div>
+            <span class="sensor-unit">cm</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:24%;background:var(--molgora)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Normale</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAGO SARTIRANA -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(56,189,248,0.12)">💧</div>
+        <div class="block-title-area">
+          <div class="block-title">Lago Sartirana</div>
+          <div class="block-sub">Qualità acque e livello</div>
+        </div>
+        <div class="block-badge badge-ok">Nella norma</div>
+      </div>
+      <div class="block-body">
+        <div class="sensors-grid">
+          <div class="sensor-card c-lago">
+            <div class="sensor-place">pH acqua</div>
+            <div class="sensor-val" style="color:var(--lago)">8.1</div>
+            <span class="sensor-unit">pH · 0–14</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:58%;background:var(--lago)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Ottimale</span></div>
+          </div>
+          <div class="sensor-card c-lago">
+            <div class="sensor-place">Ossigeno</div>
+            <div class="sensor-val" style="color:var(--lago)">89.5</div>
+            <span class="sensor-unit">% sat.</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:89%;background:var(--lago)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Buono</span></div>
+          </div>
+          <div class="sensor-card c-lago">
+            <div class="sensor-place">Livello</div>
+            <div class="sensor-val" style="color:var(--warn)">5.1</div>
+            <span class="sensor-unit">cm variaz.</span>
+            <div class="sensor-bar">
+              <div class="sensor-bar-fill" style="width:51%;background:var(--warn)"></div>
+            </div>
+            <div class="sensor-status"><div class="s-dot warn"></div><span class="s-label">Attenzione</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARIA ESTERNA -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(167,139,250,0.12)">🌬</div>
+        <div class="block-title-area">
+          <div class="block-title">Qualità Aria Esterna</div>
+          <div class="block-sub">5 postazioni di monitoraggio</div>
+        </div>
+        <div class="block-badge badge-ok">Buona</div>
+      </div>
+      <div class="block-body">
+        <div class="air-station">
+          <div class="air-station-name">Località Cassina</div>
+          <div class="air-station-vals">
+            <div class="air-val-item">
+              <span class="air-val ok">3.0</span>
+              <span class="air-key">PM2.5 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val ok">13.7</span>
+              <span class="air-key">PM10 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val">246</span>
+              <span class="air-key">CO₂ ppm</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-station">
+          <div class="air-station-name">Viale Verdi</div>
+          <div class="air-station-vals">
+            <div class="air-val-item">
+              <span class="air-val ok">3.7</span>
+              <span class="air-key">PM2.5 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val ok">6.4</span>
+              <span class="air-key">PM10 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val">280</span>
+              <span class="air-key">CO₂ ppm</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-station">
+          <div class="air-station-name">Casetta dell'Acqua di Pagnano</div>
+          <div class="air-station-vals">
+            <div class="air-val-item">
+              <span class="air-val ok">3.0</span>
+              <span class="air-key">PM2.5 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val ok">3.6</span>
+              <span class="air-key">PM10 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val">274</span>
+              <span class="air-key">CO₂ ppm</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-station">
+          <div class="air-station-name">Semaforo Novate</div>
+          <div class="air-station-vals">
+            <div class="air-val-item">
+              <span class="air-val ok">3.9</span>
+              <span class="air-key">PM2.5 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val ok">4.5</span>
+              <span class="air-key">PM10 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val">203</span>
+              <span class="air-key">CO₂ ppm</span>
+            </div>
+          </div>
+        </div>
+        <div class="air-station">
+          <div class="air-station-name">Incrocio Brugarolo</div>
+          <div class="air-station-vals">
+            <div class="air-val-item">
+              <span class="air-val ok">2.9</span>
+              <span class="air-key">PM2.5 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val ok">5.6</span>
+              <span class="air-key">PM10 µg/m³</span>
+            </div>
+            <div class="air-val-item">
+              <span class="air-val">240</span>
+              <span class="air-key">CO₂ ppm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUALITA INTERNA -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(251,146,60,0.12)">🏢</div>
+        <div class="block-title-area">
+          <div class="block-title">Qualità Ambientale Interna</div>
+          <div class="block-sub">Comune di Merate · 2 postazioni</div>
+        </div>
+        <div class="block-badge badge-ok">Normale</div>
+      </div>
+      <div class="block-body">
+        <div class="sensors-grid cols-2" style="margin-bottom:8px">
+          <div style="text-align:left;padding:2px 0">
+            <div style="font-size:10px;font-weight:600;color:var(--aria-int);margin-bottom:6px">2° Piano Comune</div>
+          </div>
+          <div style="text-align:left;padding:2px 0">
+            <div style="font-size:10px;font-weight:600;color:var(--aria-int);margin-bottom:6px">1° Piano Comune</div>
+          </div>
+        </div>
+        <div class="sensors-grid cols-2">
+          <div>
+            <div class="sensor-card c-aria-int" style="margin-bottom:6px">
+              <div class="sensor-place">CO₂</div>
+              <div class="sensor-val" style="color:var(--aria-int)">458</div>
+              <span class="sensor-unit">ppm</span>
+              <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Buono</span></div>
+            </div>
+            <div class="sensor-card c-aria-int" style="margin-bottom:6px">
+              <div class="sensor-place">Temperatura</div>
+              <div class="sensor-val" style="color:var(--aria-int)">28.7</div>
+              <span class="sensor-unit">°C</span>
+            </div>
+            <div class="sensor-card c-aria-int">
+              <div class="sensor-place">Umidità</div>
+              <div class="sensor-val" style="color:var(--aria-int)">36.5</div>
+              <span class="sensor-unit">%</span>
+            </div>
+          </div>
+          <div>
+            <div class="sensor-card c-aria-int" style="margin-bottom:6px">
+              <div class="sensor-place">CO₂</div>
+              <div class="sensor-val" style="color:var(--aria-int)">416</div>
+              <span class="sensor-unit">ppm</span>
+              <div class="sensor-status"><div class="s-dot ok"></div><span class="s-label">Buono</span></div>
+            </div>
+            <div class="sensor-card c-aria-int" style="margin-bottom:6px">
+              <div class="sensor-place">Temperatura</div>
+              <div class="sensor-val" style="color:var(--aria-int)">25.7</div>
+              <span class="sensor-unit">°C</span>
+            </div>
+            <div class="sensor-card c-aria-int">
+              <div class="sensor-place">Umidità</div>
+              <div class="sensor-val" style="color:var(--aria-int)">42.5</div>
+              <span class="sensor-unit">%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RUMORE -->
+    <div class="block">
+      <div class="block-header">
+        <div class="block-icon" style="background:rgba(244,114,182,0.12)">🔊</div>
+        <div class="block-title-area">
+          <div class="block-title">Inquinamento Acustico</div>
+          <div class="block-sub">2 postazioni di monitoraggio</div>
+        </div>
+        <div class="block-badge badge-warn">Attenzione</div>
+      </div>
+      <div class="block-body">
+        <div class="noise-card">
+          <div class="noise-card-name">Brugarolo via XXV Aprile · Fronte Civico 119</div>
+          <div class="noise-vals">
+            <div class="noise-val-item">
+              <span class="noise-val">53.4</span>
+              <span class="noise-key">Attuale dB</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-val">47.6</span>
+              <span class="noise-key">Medio dB</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-val high">65.9</span>
+              <span class="noise-key">Massimo dB</span>
+            </div>
+          </div>
+        </div>
+        <div class="noise-card">
+          <div class="noise-card-name">Merate · Piazza Eroi</div>
+          <div class="noise-vals">
+            <div class="noise-val-item">
+              <span class="noise-val">61.2</span>
+              <span class="noise-key">Attuale dB</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-val">54.4</span>
+              <span class="noise-key">Medio dB</span>
+            </div>
+            <div class="noise-val-item">
+              <span class="noise-val high">73.6</span>
+              <span class="noise-key">Massimo dB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /t-body -->
+
+  <!-- FOOTER -->
+  <div class="t-footer">
+    <span class="t-footer-time">20/05/2026 · 14:32:07</span>
+    <span class="t-footer-badge">Comune di Merate</span>
+  </div>
+
+</div><!-- /totem-wrap -->
+
+<div class="page-chrome">
+  <div class="note">
+    <strong>Differenze chiave vs versione attuale:</strong><br>
+    · Sfondo più scuro (#07090F vs navy) → più contrasto<br>
+    · Un colore diverso per ogni categoria (blu, verde, ciano, viola, arancio, rosa)<br>
+    · Tipografia Syne bold per i numeri → leggibili da lontano<br>
+    · Animazioni: fadeUp sui blocchi, pulse sul live dot, barGrow sulle barre<br>
+    · Hover states su ogni card (touchscreen ready)
+  </div>
+</div>
+
+</body>
+</html>

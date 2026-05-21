@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(frontend-design)",
+      "Skill(frontend-design:*)",
+      "Skill(superpowers:brainstorming)",
+      "Skill(superpowers:brainstorming:*)",
+      "Bash(bash \"C:/Users/danig/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh\" --project-dir \"C:/Users/danig/Desktop/DEV/Totem-Merate\")",
+      "Skill(superpowers:subagent-driven-development)",
+      "Skill(superpowers:subagent-driven-development:*)",
+      "Bash(npx create-vite@latest *)",
+      "PowerShell(cd \"C:\\\\Users\\\\danig\\\\Desktop\\\\DEV\\\\Totem-Merate\"; $env:FORCE_COLOR=0; npx --yes create-vite@latest . --template react-ts 2>&1)",
+      "PowerShell(cd \"C:\\\\Users\\\\danig\\\\Desktop\\\\DEV\\\\Totem-Merate\"; $input = [System.Console]::OpenStandardInput\\(\\); npx create-vite@latest . --template react-ts 2>&1; echo \"done\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(npx tsc *)",
+      "Bash(git commit *)",
+      "Bash(npx vitest *)",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\danig\\\\Desktop\\\\DEV\\\\Totem-Merate\\\\src\\\\components\\\\ui\")",
+      "PowerShell(New-Item -ItemType Directory -Force \"C:\\\\Users\\\\danig\\\\Desktop\\\\DEV\\\\Totem-Merate\\\\src\\\\components\\\\layout\")",
+      "Bash(npm run *)",
+      "WebFetch(domain:drive.google.com)",
+      "WebFetch(domain:drive.usercontent.google.com)",
+      "Bash(npx vite *)"
+    ]
+  }
+}

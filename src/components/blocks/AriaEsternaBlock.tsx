@@ -10,7 +10,7 @@ export function AriaEsternaBlock({ index }: { index: number }) {
     <BlockShell color="var(--c-aria-ext)" route="/aria-esterna" index={index}>
       <div className={styles.blockHeader}>
         <div>
-          <div className={styles.label}>5 postazioni</div>
+          <div className={styles.label}>{ariaEsterna.latest ? `${ariaEsterna.latest.stazioni.length} postazioni` : 'Postazioni'}</div>
           <div className={styles.title}>Aria<br />Esterna</div>
         </div>
       </div>
@@ -24,16 +24,10 @@ export function AriaEsternaBlock({ index }: { index: number }) {
               <div className={styles.airDot} style={{ background: 'var(--c-aria-ext)' }} />
               <div className={styles.airName}>{s.nome}</div>
               <div className={styles.airVals}>
-                {([
-                  { v: s.pm25.toFixed(1), k: 'PM2.5' },
-                  { v: s.pm10.toFixed(1), k: 'PM10' },
-                  { v: String(s.co2),     k: 'CO₂' },
-                ]).map(({ v, k }) => (
-                  <div key={k} className={styles.airChip}>
-                    <span className={styles.airNum} style={{ color: 'var(--c-aria-ext)' }}>{v}</span>
-                    <span className={styles.airKey}>{k}</span>
-                  </div>
-                ))}
+                <div className={styles.airChip}>
+                  <span className={styles.airNum} style={{ color: 'var(--c-aria-ext)' }}>{s.co2}</span>
+                  <span className={styles.airKey}>CO₂</span>
+                </div>
               </div>
             </div>
           ))}

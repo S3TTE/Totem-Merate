@@ -35,8 +35,6 @@ export interface LagoLatest {
 
 export interface AriaEsternaStation {
   nome: string
-  pm25: number
-  pm10: number
   co2: number
 }
 

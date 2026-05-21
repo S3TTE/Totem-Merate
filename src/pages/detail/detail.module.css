@@ -1,0 +1,19 @@
+.hero { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent) 0%, transparent 60%); }
+.heroVal { font-family: var(--font-display); font-size: 64px; font-weight: 700; letter-spacing: -4px; line-height: 1; color: var(--t1); }
+.heroUnit { font-size: 22px; color: var(--t2); font-weight: 400; }
+.heroLabel { font-size: 10px; color: var(--t3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.chartCard { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; padding: 16px 16px 8px; }
+.chartTitle { font-family: var(--font-display); font-size: 12px; font-weight: 600; color: var(--t2); margin-bottom: 12px; letter-spacing: 0.3px; }
+.sensorGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sensorCard { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; position: relative; overflow: hidden; }
+.sensorCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); }
+.sensorCardLabel { font-size: 9px; color: var(--t3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+.sensorCardVal { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1; color: var(--accent); }
+.sensorCardUnit { font-size: 11px; color: var(--t3); margin-top: 2px; }
+.stationCard { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.stationName { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.stationVals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.stationVal { text-align: center; padding: 8px 4px; background: var(--bg3); border-radius: 8px; }
+.stationValNum { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--t1); display: block; line-height: 1; }
+.stationValKey { font-size: 8px; color: var(--t3); display: block; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
